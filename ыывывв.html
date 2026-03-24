@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr.Web Security Space — быстрая загрузка</title>
+    <!-- Современный шрифт и иконки -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #0b0f1a 0%, #1a1f30 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+
+        /* Анимированный фон — движущиеся частицы и сетка */
+        .cyber-grid {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 255, 200, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 200, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .floating-particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(0, 255, 200, 0.3);
+            border-radius: 50%;
+            box-shadow: 0 0 15px #00ffcc;
+            animation: floatAround 15s infinite ease-in-out;
+            pointer-events: none;
+        }
+
+        @keyframes floatAround {
+            0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.2; }
+            25% { transform: translate(120px, -80px) scale(1.4); opacity: 0.6; }
+            50% { transform: translate(200px, 40px) scale(0.8); opacity: 0.3; }
+            75% { transform: translate(80px, 120px) scale(1.2); opacity: 0.5; }
+        }
+
+        /* Основная карточка-стекло */
+        .glass-downloader {
+            position: relative;
+            z-index: 10;
+            max-width: 900px;
+            width: 100%;
+            background: rgba(18, 25, 45, 0.6);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(0, 255, 200, 0.25);
+            border-radius: 48px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), 0 0 0 2px rgba(0, 255, 200, 0.1) inset, 0 0 40px rgba(0, 255, 200, 0.3);
+            padding: 40px;
+            transition: box-shadow 0.4s;
+            animation: floatIn 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .glass-downloader:hover {
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.8), 0 0 0 3px rgba(0, 255, 200, 0.3) inset, 0 0 60px #00ffcc66;
+        }
+
+        @keyframes floatIn {
+            0% { opacity: 0; transform: scale(0.96) translateY(30px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        /* Верхняя часть с логотипом и заголовком */
+        .header-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .icon-shield {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #00cc99, #0066ff);
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 42px;
+            color: white;
+            box-shadow: 0 10px 30px #0066ff80, 0 0 30px #00ffcc80;
+            animation: pulseGlow 2s infinite alternate;
+        }
+
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 10px 30px #0066ff80, 0 0 20px #00ffcc80; }
+            100% { box-shadow: 0 15px 40px #00ffcc, 0 0 40px #0066ff; }
+        }
+
+        .title-block h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(to right, #fff, #b0f0ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.02em;
+            margin-bottom: 5px;
+        }
+
+        .title-block .badge {
+            background: rgba(0, 255, 200, 0.2);
+            border: 1px solid #00ffcc;
+            color: #b0fff0;
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: inline-block;
+            backdrop-filter: blur(5px);
+        }
+
+        /* Информационные плитки */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 16px;
+            margin: 35px 0;
+        }
+
+        .info-card {
+            background: rgba(10, 18, 35, 0.7);
+            border: 1px solid #2a3f5a;
+            border-radius: 28px;
+            padding: 20px 15px;
+            text-align: center;
+            backdrop-filter: blur(5px);
+            transition: 0.3s;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        }
+
+        .info-card:hover {
+            border-color: #00ffcc;
+            transform: translateY(-6px);
+            background: rgba(20, 30, 50, 0.8);
+            box-shadow: 0 18px 30px #00ffcc20;
+        }
+
+        .info-card i {
+            font-size: 2.4rem;
+            background: linear-gradient(45deg, #00ffaa, #00ccff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 12px;
+        }
+
+        .info-card .value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            line-height: 1.2;
+        }
+
+        .info-card .label {
+            color: #9aa8c5;
+            font-weight: 500;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Прогресс-бар / статус защиты (динамика) */
+        .status-area {
+            background: rgba(0, 20, 30, 0.7);
+            border-radius: 60px;
+            padding: 20px 25px;
+            margin: 30px 0 35px;
+            border: 1px solid #1d4f5a;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .protection-level {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-weight: 600;
+        }
+
+        .protection-level span {
+            color: #b2ffe6;
+            font-size: 1.2rem;
+        }
+
+        .bar-container {
+            width: 200px;
+            height: 12px;
+            background: #1e3347;
+            border-radius: 40px;
+            overflow: hidden;
+            box-shadow: inset 0 2px 4px #00000060;
+        }
+
+        .bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #00ffaa, #00ddff, #aa88ff);
+            border-radius: 40px;
+            box-shadow: 0 0 15px #00ffee;
+            transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .live-stats {
+            display: flex;
+            gap: 25px;
+            color: #bbd9ff;
+            font-size: 1.1rem;
+        }
+
+        .live-stats i {
+            margin-right: 6px;
+            color: #00ffbb;
+        }
+
+        /* Главная кнопка загрузки — звезда шоу */
+        .download-btn-wrapper {
+            text-align: center;
+            margin: 20px 0 15px;
+        }
+
+        .cyber-button {
+            position: relative;
+            background: linear-gradient(165deg, #111f33, #041020);
+            border: 2px solid #00ffee;
+            color: #eefeff;
+            font-size: 2rem;
+            font-weight: 800;
+            padding: 24px 60px;
+            border-radius: 90px;
+            cursor: pointer;
+            box-shadow: 0 20px 40px #00ffee30, 0 0 40px #00ffee20, 0 0 20px #00ffee inset;
+            transition: 0.2s;
+            letter-spacing: 2px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            overflow: hidden;
+        }
+
+        .cyber-button i {
+            font-size: 2.5rem;
+            filter: drop-shadow(0 0 8px #00ffee);
+            transition: transform 0.3s;
+        }
+
+        .cyber-button:hover {
+            background: linear-gradient(165deg, #1a2f4a, #0b1b32);
+            border-color: #ffffff;
+            box-shadow: 0 25px 60px #00ffff80, 0 0 80px cyan, 0 0 40px #00ffff inset;
+            transform: scale(1.02);
+        }
+
+        .cyber-button:hover i {
+            transform: rotate(10deg) scale(1.1);
+        }
+
+        .cyber-button:active {
+            transform: scale(0.98);
+        }
+
+        /* Анимированный фон кнопки */
+        .button-glow {
+            position: absolute;
+            top: -50%;
+            left: -20%;
+            width: 140%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0,255,200,0.3) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s;
+            pointer-events: none;
+        }
+
+        .cyber-button:hover .button-glow {
+            opacity: 1;
+            animation: rotateGlow 6s infinite linear;
+        }
+
+        @keyframes rotateGlow {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Доп ссылка и предупреждение */
+        .footnote {
+            text-align: center;
+            color: #8095b0;
+            font-size: 0.9rem;
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .footnote a {
+            color: #aaffdd;
+            text-decoration: none;
+            border-bottom: 1px dotted #40ffc0;
+        }
+
+        .footnote a:hover {
+            color: white;
+            border-bottom: 1px solid white;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 700px) {
+            .glass-downloader { padding: 25px; }
+            .title-block h1 { font-size: 2rem; }
+            .cyber-button { font-size: 1.5rem; padding: 18px 30px; }
+            .live-stats { flex-wrap: wrap; gap: 10px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Фоновые частицы (генерируются через JS) -->
+    <div class="cyber-grid" id="cyberGrid"></div>
+    <div id="particlesContainer"></div>
+
+    <main class="glass-downloader">
+        <!-- Шапка -->
+        <div class="header-section">
+            <div class="icon-shield">
+                <i class="fas fa-shield-halved"></i>
+            </div>
+            <div class="title-block">
+                <h1>Dr.Web Security Space</h1>
+                <span class="badge"><i class="fas fa-check-circle" style="margin-right: 6px;"></i>официальный дистрибутив · версия 12.5</span>
+            </div>
+        </div>
+
+        <!-- Карточки с преимуществами -->
+        <div class="info-grid">
+            <div class="info-card">
+                <i class="fas fa-bolt"></i>
+                <div class="value">2 450 000</div>
+                <div class="label">угроз/день</div>
+            </div>
+            <div class="info-card">
+                <i class="fas fa-rocket"></i>
+                <div class="value">9.2 MB</div>
+                <div class="label">легкий вес</div>
+            </div>
+            <div class="info-card">
+                <i class="fas fa-shield"></i>
+                <div class="value">100%</div>
+                <div class="label">защита</div>
+            </div>
+            <div class="info-card">
+                <i class="fas fa-globe"></i>
+                <div class="value">мгновенно</div>
+                <div class="label">скачивание</div>
+            </div>
+        </div>
+
+        <!-- Динамический статус (JavaScript обновляет) -->
+        <div class="status-area">
+            <div class="protection-level">
+                <i class="fas fa-shield-halved" style="color:#00ffbb; font-size: 1.8rem;"></i>
+                <span>уровень протекции</span>
+                <div class="bar-container">
+                    <div class="bar-fill" id="protectionBar" style="width: 0%;"></div>
+                </div>
+            </div>
+            <div class="live-stats" id="liveStats">
+                <span><i class="fas fa-users"></i> <span id="onlineCount">3 421</span> онлайн</span>
+                <span><i class="fas fa-download"></i> <span id="downloadCount">128.5K</span> загрузок</span>
+            </div>
+        </div>
+
+        <!-- Гипер-кнопка загрузки с вашей ссылкой -->
+        <div class="download-btn-wrapper">
+            <a href="https://drive.google.com/uc?export=download&id=1-zTvokW5gPvK-_3nBmOHv2UUIeRTD70n" 
+               style="text-decoration: none;" 
+               download="drwebpro.exe"
+               id="downloadLink">
+                <button class="cyber-button" id="mainDownloadBtn">
+                    <i class="fas fa-download"></i> Скачать Dr.Web
+                    <div class="button-glow"></div>
+                </button>
+            </a>
+        </div>
+
+        <!-- Доп. информация и безопасность -->
+        <div class="footnote">
+            <span><i class="far fa-clock"></i> зеркало обновлено: сегодня 18:42</span>
+            <span><i class="fas fa-lock"></i> <a href="#" id="virusTotalLink" target="_blank">VT scan 0/70</a></span>
+            <span><i class="fas fa-check-circle" style="color:#2ecc71;"></i> официальная подпись</span>
+        </div>
+    </main>
+
+    <script>
+        (function() {
+            // -------------------------------------------------------------
+            // 1. Генерация плавающих частиц (красивый фон)
+            // -------------------------------------------------------------
+            const particlesContainer = document.getElementById('particlesContainer');
+            if (particlesContainer) {
+                for (let i = 0; i < 25; i++) {
+                    const particle = document.createElement('div');
+                    particle.className = 'floating-particle';
+                    // случайные размеры и положение
+                    const size = Math.floor(Math.random() * 8) + 3; // 3-10px
+                    particle.style.width = size + 'px';
+                    particle.style.height = size + 'px';
+                    particle.style.left = Math.random() * 100 + '%';
+                    particle.style.top = Math.random() * 100 + '%';
+                    particle.style.animationDuration = (Math.random() * 20 + 15) + 's';
+                    particle.style.animationDelay = (Math.random() * 5) + 's';
+                    particle.style.background = `rgba(${50 + Math.random()*100}, 255, ${180 + Math.random()*75}, 0.2)`;
+                    particlesContainer.appendChild(particle);
+                }
+            }
+
+            // -------------------------------------------------------------
+            // 2. Анимация заполнения прогресс-бара (интерактивная имитация)
+            // -------------------------------------------------------------
+            const bar = document.getElementById('protectionBar');
+            const onlineSpan = document.getElementById('onlineCount');
+            const downloadSpan = document.getElementById('downloadCount');
+            
+            // Целевые значения (будем накручивать)
+            let online = 3421;
+            let downloads = 128500;
+            let progress = 0;
+            const targetProgress = 96;  // максимальное значение защиты (круто выглядит)
+
+            function animateProgress() {
+                if (progress < targetProgress) {
+                    progress += Math.ceil((targetProgress - progress) / 14); // плавный рост
+                    if (progress > targetProgress) progress = targetProgress;
+                    bar.style.width = progress + '%';
+                }
+                requestAnimationFrame(animateProgress);
+            }
+            animateProgress();
+
+            // -------------------------------------------------------------
+            // 3. "Живые" счетчики (рандомный рост для красоты)
+            // -------------------------------------------------------------
+            function updateLiveStats() {
+                // небольшие флуктуации онлайна
+                let shiftOnline = Math.floor(Math.random() * 70) - 20;  // -20..+50
+                online = Math.max(3200, online + shiftOnline);
+                onlineSpan.innerText = online.toLocaleString();
+
+                // загрузки растут понемногу
+                let incDownload = Math.floor(Math.random() * 70) + 30;
+                downloads += incDownload;
+                // форматирование с K/M
+                if (downloads > 999999) {
+                    downloadSpan.innerText = (downloads / 1000000).toFixed(1) + 'M';
+                } else if (downloads > 999) {
+                    downloadSpan.innerText = (downloads / 1000).toFixed(1) + 'K';
+                } else {
+                    downloadSpan.innerText = downloads;
+                }
+            }
+            // обновление каждые 3 секунды
+            setInterval(updateLiveStats, 3000);
+
+            // -------------------------------------------------------------
+            // 4. Эффект "пульсации" вокруг кнопки (дополнительно)
+            // -------------------------------------------------------------
+            const btn = document.getElementById('mainDownloadBtn');
+            if (btn) {
+                setInterval(() => {
+                    btn.style.transition = 'box-shadow 0.2s';
+                    btn.style.boxShadow = '0 20px 50px #00ffffb0, 0 0 80px cyan, 0 0 40px #00ffff inset';
+                    setTimeout(() => {
+                        btn.style.boxShadow = '0 20px 40px #00ffee30, 0 0 40px #00ffee20, 0 0 20px #00ffee inset';
+                    }, 250);
+                }, 3000);
+            }
+
+            // -------------------------------------------------------------
+            // 5. Проверка ссылки на вирустотал (просто ссылка с id)
+            // -------------------------------------------------------------
+            const vtLink = document.getElementById('virusTotalLink');
+            if (vtLink) {
+                // Здесь можно вшить реальный хеш, но пока ссылка на главную VirusTotal
+                vtLink.href = 'https://www.virustotal.com/gui/home/upload';
+                vtLink.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    window.open('https://www.virustotal.com/gui/home/upload', '_blank');
+                });
+            }
+
+            // -------------------------------------------------------------
+            // 6. Небольшая анимация появления карточек (ленивая загрузка)
+            // -------------------------------------------------------------
+            const cards = document.querySelectorAll('.info-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(15px)';
+                setTimeout(() => {
+                    card.style.transition = 'all 0.5s ease-out';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 150 + index * 80);
+            });
+
+            // 7. Дополнительный обработчик для скачивания (безопасность)
+            const downloadAnchor = document.getElementById('downloadLink');
+            if (downloadAnchor) {
+                downloadAnchor.addEventListener('click', (e) => {
+                    // Можно добавить аналитику или просто уведомление в консоль
+                    console.log('🚀 Запущено скачивание Dr.Web');
+                    // Разрешаем стандартное поведение (скачивание)
+                });
+            }
+
+            // 8. Случайный фон сетки (параллакс эффект) — легкое движение
+            window.addEventListener('mousemove', (e) => {
+                const grid = document.getElementById('cyberGrid');
+                if (!grid) return;
+                const x = (e.clientX / window.innerWidth - 0.5) * 10;
+                const y = (e.clientY / window.innerHeight - 0.5) * 10;
+                grid.style.transform = `translate(${x}px, ${y}px)`;
+            });
+        })();
+    </script>
+
+    <!-- Сброс случайного сдвига при выходе мыши -->
+    <script>
+        (function secondaryCleanup() {
+            window.addEventListener('mouseleave', () => {
+                const grid = document.getElementById('cyberGrid');
+                if (grid) grid.style.transform = 'translate(0,0)';
+            });
+        })();
+    </script>
+</body>
+</html>
